@@ -1,6 +1,3 @@
-/**
- * 极简日志 — 带级别过滤和请求追踪
- */
 import type { Config } from './config.js';
 
 type Level = 'debug' | 'info' | 'warn' | 'error';

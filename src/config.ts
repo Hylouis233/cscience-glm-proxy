@@ -1,6 +1,3 @@
-/**
- * 配置加载 — 从环境变量/.env 读取, 启动时校验必填项
- */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -16,7 +13,6 @@ export interface Config {
   glmModel: string;
 }
 
-/** 加载 .env 文件到 process.env (不覆盖已存在的) */
 function loadDotEnv(): void {
   try {
     const content = readFileSync(resolve(process.cwd(), '.env'), 'utf8');
@@ -30,7 +26,7 @@ function loadDotEnv(): void {
       if (val && !(key in process.env)) process.env[key] = val;
     }
   } catch {
-    // .env 不存在, 跳过 (依赖已设置的环境变量)
+    // .env 不存在
   }
 }
 
@@ -49,13 +45,12 @@ export function loadConfig(): Config {
     glmModel: process.env.GLM_MODEL ?? 'glm-5.2',
   };
 
-  // 校验必填项
   const missing: string[] = [];
   if (!config.zaiApiKey) missing.push('ZAI_API_KEY');
   if (!config.minimaxApiKey) missing.push('MINIMAX_API_KEY');
   if (missing.length > 0) {
     console.error(`[config] 缺少必填配置: ${missing.join(', ')}`);
-    console.error(`[config] 请创建 .env 文件 (参考 .env.example) 或设置环境变量`);
+    console.error('[config] 请创建 .env 文件 (参考 .env.example) 或设置环境变量');
     process.exit(1);
   }
 
