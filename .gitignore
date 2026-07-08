@@ -1,0 +1,34 @@
+# === 敏感文件 (绝不提交) ===
+.env
+.env.*
+!.env.example
+
+# 本地 key/凭据
+*.key
+*.pem
+credentials*
+secrets*
+
+# === 构建产物 ===
+dist/
+build/
+*.tsbuildinfo
+
+# === 依赖 ===
+node_modules/
+
+# === IDE / 编辑器 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# === 日志 ===
+*.log
+logs/
+
+# === 探测/运行时缓存 ===
+.cache/
+*.tmp
