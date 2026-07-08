@@ -60,14 +60,7 @@ export function loadConfig(): Config {
   }
 
   if (config.spoofUa) {
-    console.warn('');
-    console.warn('┌─────────────────────────────────────────────────────────────┐');
-    console.warn('│  ⚠️  UA 伪装已开启 (SPOOF_UA=true)                          │');
-    console.warn('│  请求将伪装成 Claude Code 客户端。                          │');
-    console.warn('│  这是 Z.AI 服务条款的灰色地带, 账号有被封风险。              │');
-    console.warn('│  关闭: 设置 SPOOF_UA=false                                  │');
-    console.warn('└─────────────────────────────────────────────────────────────┘');
-    console.warn('');
+    console.warn('[config] UA 伪装已开启 (SPOOF_UA=true), 请求将使用 Claude Code 客户端 UA');
   }
 
   return config;

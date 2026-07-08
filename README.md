@@ -127,17 +127,7 @@ MiniMax-M3 会把推理过程以 `<think>...</think>` 标签拼在正文前。�
 - **流式**：状态机实时解析 `<think>` 标签边界，把推理路由到 `thinking_delta`，正文路由到 `text_delta`
 
 ### UA 伪装（默认开启）
-`SPOOF_UA=true` 时，发往 Z.AI 的请求会伪装成 Claude Code 客户端（`claude-cli/1.0.0`）的 User-Agent。
-
-## ⚠️ 合规警告：UA 伪装
-
-Z.AI 官方限制 `api.z.ai/api/anthropic` 端点只能给官方支持的工具（Claude Code、Goose、Cline）使用。cscience 是第三方包装层。
-
-`SPOOF_UA=true`（本项目默认）会把请求伪装成 Claude Code 客户端，降低被拒概率。**这是 Z.AI 服务条款的灰色地带，账号有被封风险。**
-
-关闭方法：在 `.env` 里设 `SPOOF_UA=false`。
-
-代理启动时若检测到 `SPOOF_UA=true` 会打印醒目警告框。
+`SPOOF_UA=true` 时，发往 Z.AI 的请求会伪装成 Claude Code 客户端（`claude-cli/1.0.0`）的 User-Agent。设 `SPOOF_UA=false` 可关闭。
 
 ## 项目结构
 
@@ -153,7 +143,7 @@ cscience-glm-proxy/
 │       ├── zai.ts             # Z.AI 反代（零翻译 + UA 伪装）
 │       ├── minimax.ts         # MiniMax 反代（调翻译层）
 │       └── translate.ts       # Anthropic↔OpenAI 翻译 + SSE 状态机 + <think> 清洗
-├── .env.example               # 配置模板（含合规警告）
+├── .env.example               # 配置模板
 ├── .gitignore                 # .env 等敏感文件已排除
 ├── package.json
 ├── tsconfig.json
